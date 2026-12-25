@@ -1,0 +1,12 @@
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0                       # the base commit must be there
+      - name: Restore the index
+        run: inkdex pull s3://my-bucket/inkdex/main.pack || inkdex init
+      - name: Index and compare
+        run: |
+          inkdex index --commit ${{ github.event.pull_request.base.sha || 'HEAD' }}
+          inkdex index
+      - name: Save main's index
+        if: github.ref == 'refs/heads/main'
+        run: inkdex gc --keep 20 && inkdex push s3://my-bucket/inkdex/main.pack
