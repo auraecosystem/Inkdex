@@ -1,1 +1,5 @@
-
+inkdex callers app.db.find_user         # who calls it
+inkdex search '*user*' --kind fn        # functions by name
+inkdex sec summary app.db.find_user     # what each parameter reaches, in words
+inkdex sec crypto                       # crypto primitives and their parameters
+inkdex deps list                        # dependencies, and how often the code imports them
