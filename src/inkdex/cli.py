@@ -43,6 +43,8 @@ def main():
     sec=sub.add_parser("sec"); sec.add_argument("--rule",default="")
     w=sub.add_parser("web3")
     api=sub.add_parser("api"); api.add_argument("--host",default="127.0.0.1"); api.add_argument("--port",type=int,default=8765)
+    for command_parser in (ix, s, c, r, sec, w, api, sub.choices["status"], sub.choices["deps"]):
+        command_parser.add_argument("--json", action="store_true", dest="json", default=argparse.SUPPRESS, help="machine-readable output")
     args=p.parse_args(); root=Path(args.directory).resolve()
     try:
         if args.command=="index":
