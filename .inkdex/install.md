@@ -24,8 +24,8 @@ Both are available for `amd64` (x86\_64) and `arm64`.
   <Step>
     ### Add the mlab repository [#add-the-mlab-repository]
 
-    ```bash
-    sudo install -m 0755 -d /etc/apt/keyrings
+```bash
+sudo install -m 0755 -d /etc/apt/keyrings
     sudo curl -fsSL https://apt.mlab.sh/mlab.asc -o /etc/apt/keyrings/mlab.asc
     sudo tee /etc/apt/sources.list.d/mlab.sources >/dev/null <<'SOURCES'
     Types: deb
@@ -35,15 +35,15 @@ Both are available for `amd64` (x86\_64) and `arm64`.
     Architectures: amd64 arm64
     Signed-By: /etc/apt/keyrings/mlab.asc
     SOURCES
-    ```
+  ```
   </Step>
 
   <Step>
     ### Check the signing key [#check-the-signing-key]
 
-    ```bash
+```bash
     gpg --show-keys --with-fingerprint /etc/apt/keyrings/mlab.asc
-    ```
+```
 
     The fingerprint must be `717894BC C0E057E4 F9BBF3CA C0E287DD 9609A065`.
   </Step>
@@ -51,11 +51,11 @@ Both are available for `amd64` (x86\_64) and `arm64`.
   <Step>
     ### Install [#install]
 
-    ```bash
+  ```bash
     sudo apt update
     sudo apt install inkdex inkdex-vuln
     inkdex --version
-    ```
+   ```
   </Step>
 </Steps>
 
